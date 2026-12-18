@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091321"><title>TODO TV INTERNACIONAL</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{--bg:#091321;--panel:#111f32;--panel2:#1a2b43;--line:#2b405c;--txt:#f3f7fc;--muted:#a8b8cc;--green:#32d39a;--blue:#28517e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px system-ui,Arial}
+header{padding:18px max(16px,calc((100% - 1250px)/2));background:#0e1b2d;border-bottom:1px solid var(--line)}
+.brand{font-size:clamp(23px,4vw,32px);font-weight:900}.brand b{color:var(--green)}.muted{color:var(--muted);font-size:12px}
+main{max-width:1250px;margin:auto;padding:16px 13px 40px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:14px}
+h2{font-size:18px;margin:0 0 12px}.playerbox{background:#02060b;border-radius:13px;overflow:hidden}
+#screen{width:100%;height:auto;aspect-ratio:16/9;border:0;display:block;background:#02060b}
+.playerinfo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+input,select,button{font:inherit;color:var(--txt);background:#0d1a2b;border:1px solid var(--line);border-radius:10px;padding:12px}
+button{cursor:pointer;font-weight:700;background:var(--panel2)}button.primary{background:var(--green);color:#062719;border-color:var(--green)}button.blue{background:var(--blue)}
+button:active{transform:scale(.99)}
+.searchline{display:grid;grid-template-columns:1fr auto;gap:9px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.filters select{flex:1;min-width:140px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}
+.card{background:#172840;border:1px solid var(--line);border-radius:13px;padding:12px;text-align:left;display:flex;flex-direction:column;gap:7px;min-height:115px}
+.card:hover,.card.selected{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+.flag{font-size:25px}.card strong{font-size:14px}.card small{color:var(--muted)}
+.status{font-size:12px;padding:5px 9px;border-radius:30px;background:#263952;color:#dce8f5}
+.notice{font-size:12px;line-height:1.5;color:#c4d1e2;background:#172840;padding:11px;border-radius:11px;margin-top:12px}
+.empty{padding:20px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px;grid-column:1/-1}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.row>*{flex:1}
+@media(max-width:600px){.searchline{grid-template-columns:1fr}.searchline button{width:100%}main{padding:12px 10px 30px}}
+</style></head><body>
+<header><div class="brand">TODO <b>TV</b> INTERNACIONAL</div><div class="muted">BUSCAR SEÑALES · CANALES NACIONALES E INTERNACIONALES</div></header>
+<main>
+<section class="panel">
+<h2>📺 Reproductor principal</h2>
+<div class="playerbox"><iframe id="screen" src="about:blank" title="Reproductor TODO TV" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="playerinfo"><div><strong id="nowName">Selecciona un canal de la lista</strong><div class="muted" id="nowDetail">El canal seleccionado aparecerá en este reproductor.</div></div><span class="status" id="playStatus">En espera</span></div>
+<div class="row"><button id="openOfficial" class="primary" disabled>Abrir señal oficial</button><button id="clearPlayer">Limpiar reproductor</button></div>
+<div class="notice">Si el canal no permite reproducción dentro de otras páginas, el reproductor puede quedar en negro. En ese caso pulsa “Abrir señal oficial”. No se pueden saltar bloqueos, registros ni restricciones del emisor.</div>
+</section>
+<section class="panel">
+<h2>🔎 Buscar señal</h2>
+<div class="searchline"><input id="query" type="search" placeholder="Escribe canal, país o categoría (ej. Ecuador, noticias, Francia)"><button class="primary" id="searchBtn">BUSCAR SEÑAL</button></div>
+<div class="filters"><select id="country"><option value="">Todos los países</option></select><select id="kind"><option value="">Todos los tipos</option><option value="Nacional">Nacionales</option><option value="Internacional">Internacionales</option></select><button id="reset">Mostrar todos</button></div>
+<div class="muted" id="count" style="margin:12px 0 8px">Canales disponibles en el directorio inicial: 8</div>
+<div class="grid" id="results"></div>
+</section>
+<section class="panel">
+<h2>🌍 Directorio internacional</h2>
+<p class="muted">El directorio incluye enlaces oficiales de emisoras. Al pulsar una tarjeta, se intenta cargar su reproductor oficial arriba. Si el sitio bloquea la inserción, podrás abrirlo directamente.</p>
+<div class="row"><button class="blue" id="allNational">Ver nacionales de Ecuador</button><button class="blue" id="allWorld">Ver internacionales</button></div>
+</section>
+</main>
+<script>
+const channels=[
+{name:"Ecuador TV",country:"Ecuador",flag:"🇪🇨",kind:"Nacional",category:"Pública · General",url:"https://www.ecuadortv.ec/",embed:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCfXVS_zw_XmAx8iIiia1IkA",note:"Canal oficial de Ecuador TV"},
+{name:"Ecuavisa",country:"Ecuador",flag:"🇪🇨",kind:"Nacional",category:"Noticias · General",url:"https://www.ecuavisa.com/",embed:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCRUV3nUNSc-xpBrTwQOCQQg",note:"Canal oficial de Ecuavisa"},
+{name:"Teleamazonas",country:"Ecuador",flag:"🇪🇨",kind:"Nacional",category:"Noticias · General",url:"https://www.teleamazonas.com/teleamazonas-en-vivo/",note:"La señal en vivo puede requerir registro en el sitio oficial."},
+{name:"Telerama",country:"Ecuador",flag:"🇪🇨",kind:"Nacional",category:"Noticias · Cultura",url:"https://telerama.ec/envivo/",note:"Señal nacional en vivo desde el sitio oficial."},
+{name:"FRANCE 24 English",country:"Francia",flag:"🇫🇷",kind:"Internacional",category:"Noticias 24/7",url:"https://www.france24.com/en/live",embed:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCQfwfsi5VrQ8yKZ-UWmAEFg",note:"Canal oficial verificado de FRANCE 24"},
+{name:"DW News",country:"Alemania",flag:"🇩🇪",kind:"Internacional",category:"Noticias",url:"https://www.dw.com/en/live-tv/s-100825",embed:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCknLrEdhRCp1aegoMqRaCZg",note:"Canal oficial de Deutsche Welle"},
+{name:"Al Jazeera English",country:"Catar",flag:"🇶🇦",kind:"Internacional",category:"Noticias",url:"https://www.aljazeera.com/video/live/",note:"Reproductor en la página oficial de Al Jazeera."},
+{name:"Ecuador TV · YouTube",country:"Ecuador",flag:"🇪🇨",kind:"Nacional",category:"Señal oficial · YouTube",url:"https://www.youtube.com/@ecuadortv",embed:"https://www.youtube-nocookie.com/embed/live_stream?channel=UCfXVS_zw_XmAx8iIiia1IkA",note:"Canal oficial de YouTube"}
+];
+const $=id=>document.getElementById(id);let selected=null;
+function render(list){$('count').textContent='Resultados encontrados: '+list.length;
+$('results').innerHTML=list.length?list.map((c,i)=>`<button class="card ${selected===c.name?'selected':''}" data-name="${c.name.replace(/"/g,'&quot;')}"><span class="flag">${c.flag}</span><strong>${c.name}</strong><small>${c.country} · ${c.category}</small><small>${c.kind}</small></button>`).join(''):'<div class="empty">No se encontraron canales. Prueba otro nombre o país.</div>';
+$('results').querySelectorAll('[data-name]').forEach(b=>b.onclick=()=>play(channels.find(c=>c.name===b.dataset.name)));
+}
+function search(){let q=$('query').value.trim().toLowerCase(),country=$('country').value,kind=$('kind').value;
+let found=channels.filter(c=>(!country||c.country===country)&&(!kind||c.kind===kind)&&(!q||[c.name,c.country,c.category,c.kind].join(' ').toLowerCase().includes(q)));
+render(found);}
+function play(c){selected=c.name;$('nowName').textContent=c.name;$('nowDetail').textContent=c.country+' · '+c.category;$('playStatus').textContent='Intentando abrir señal…';
+$('screen').src=c.embed||c.url;$('openOfficial').disabled=false;$('openOfficial').onclick=()=>window.open(c.url,'_blank','noopener');$('playStatus').textContent=c.embed?'Reproductor oficial integrado (si el emisor lo permite)':'Página oficial cargada si permite inserción';search();}
+$('searchBtn').onclick=search;$('query').addEventListener('keydown',e=>{if(e.key==='Enter')search();});
+$('country').onchange=search;$('kind').onchange=search;$('reset').onclick=()=>{$('query').value='';$('country').value='';$('kind').value='';search();};
+$('allNational').onclick=()=>{$('query').value='';$('country').value='Ecuador';$('kind').value='Nacional';search();window.scrollTo({top:0,behavior:'smooth'});};
+$('allWorld').onclick=()=>{$('query').value='';$('country').value='';$('kind').value='Internacional';search();window.scrollTo({top:0,behavior:'smooth'});};
+$('clearPlayer').onclick=()=>{$('screen').src='about:blank';selected=null;$('nowName').textContent='Selecciona un canal de la lista';$('nowDetail').textContent='El canal seleccionado aparecerá en este reproductor.';$('playStatus').textContent='En espera';$('openOfficial').disabled=true;search();};
+const countries=[...new Set(channels.map(c=>c.country))].sort();$('country').innerHTML='<option value="">Todos los países</option>'+countries.map(c=>`<option>${c}</option>`).join('');
+render(channels);
+</script></body></html>

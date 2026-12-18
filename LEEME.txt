@@ -1,0 +1,15 @@
+TODO TV INTERNACIONAL - VERSIÓN CON BOTÓN BUSCAR SEÑAL Y REPRODUCTOR
+
+Esta versión ya incluye un catálogo inicial de emisoras nacionales e internacionales. El botón BUSCAR SEÑAL filtra los canales incluidos por nombre, país y categoría. Las tarjetas aparecen debajo del buscador. Al pulsar una tarjeta, se carga el intento de reproducción en el reproductor grande de arriba.
+
+Publicar en GitHub Pages:
+1. Descomprime este ZIP.
+2. Sube index.html y manifest.webmanifest a la raíz de tu repositorio.
+3. GitHub > Settings > Pages > Deploy from a branch > main > /(root) > Save.
+4. Espera unos minutos y abre tu dirección GitHub Pages.
+
+Importante:
+- La app no rastrea toda la web automáticamente. El botón busca en el directorio inicial incluido.
+- Los reproductores incrustados dependen de que YouTube o la emisora permitan insertar la señal.
+- Si el reproductor no funciona, usa Abrir señal oficial. Algunas emisoras pueden exigir registro o no permitir iframes.
+- Solo se incluyen páginas y canales oficiales; no se extraen señales privadas ni se eluden restricciones.
