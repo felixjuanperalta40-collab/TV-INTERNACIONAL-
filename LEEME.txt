@@ -1,0 +1,21 @@
+TODO TV INTERNACIONAL — DOBLE BUSCADOR
+
+Incluye:
+- Buscador interno sobre las listas M3U importadas.
+- Buscador internacional que consulta un catálogo JSON HTTPS configurado por el administrador.
+- Filtros por país, favoritos, reproductor HLS y diseño adaptable/PWA.
+
+PUBLICAR:
+1. Descomprime el ZIP.
+2. Sube index.html, manifest.webmanifest y sw.js a la raíz del repositorio GitHub.
+3. Settings > Pages > Deploy from a branch > main > /(root) > Save.
+4. Abre https://TU-USUARIO.github.io/todo-tv-internacional/
+
+BUSCADOR INTERNACIONAL:
+Configura en la página la URL HTTPS de un catálogo JSON autorizado.
+El catálogo puede responder una lista JSON con objetos:
+[{"name":"Canal público autorizado","country":"Ecuador","category":"Noticias","logo":"https://ejemplo.org/logo.png","url":"https://stream.ejemplo.org/live.m3u8","website":"https://ejemplo.org"}]
+Si se desea filtrar en el servidor, la app envía parámetros q y country a la URL.
+El servidor debe permitir CORS y devolver solo canales cuya inserción/retransmisión esté autorizada.
+GitHub Pages no ejecuta backend, rastreo web ni indexación automática. Este buscador internacional consulta un catálogo configurado, no rastrea libremente Internet.
+No se incluyen enlaces de canales de terceros. La existencia de una señal pública no equivale a autorización para retransmitirla. La reproducción depende de CORS, formato, disponibilidad, región y permisos del proveedor.
